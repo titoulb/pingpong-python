@@ -1086,7 +1086,7 @@ class JeuPingPong:
             self.obstacles.clear()
     
     def dessiner_fond_degrade(self):
-        """Crée un fond dégradé spectaculaire violet-noir-rouge"""
+        """Crée un fond dégradé spectaculaire rouge-noir"""
         nb_bandes = 120  # Plus de bandes pour un dégradé plus fluide
         hauteur_bande = HAUTEUR / nb_bandes
         
@@ -1105,36 +1105,26 @@ class JeuPingPong:
                                        fill=couleur_degrade, outline="")
     
     def calculer_couleur_fond(self, progression):
-        """Calcule la couleur pour le dégradé violet-noir-rouge spectaculaire"""
-        if progression <= 0.4:
-            # Première section : Violet intense vers Violet foncé
-            local_prog = progression / 0.4
+        """Calcule la couleur pour le dégradé rouge-noir spectaculaire"""
+        if progression <= 0.5:
+            # Première moitié : Rouge intense vers Rouge foncé
+            local_prog = progression / 0.5
             
-            # Violet intense de départ : RGB(200, 50, 200)
-            # Violet foncé : RGB(100, 0, 100)
-            r = int(200 - (100 * local_prog))
-            g = int(50 - (50 * local_prog))
-            b = int(200 - (100 * local_prog))
-            
-        elif progression <= 0.6:
-            # Section centrale : Violet foncé vers Noir profond
-            local_prog = (progression - 0.4) / 0.2
-            
-            # Violet foncé : RGB(100, 0, 100)
-            # Noir profond : RGB(10, 5, 15)
-            r = int(100 - (90 * local_prog))
-            g = int(0 + (5 * local_prog))
-            b = int(100 - (85 * local_prog))
+            # Rouge intense de départ : RGB(255, 50, 50)
+            # Rouge moyen : RGB(180, 30, 30)
+            r = int(255 - (75 * local_prog))
+            g = int(50 - (20 * local_prog))
+            b = int(50 - (20 * local_prog))
             
         else:
-            # Dernière section : Noir vers Rouge intense
-            local_prog = (progression - 0.6) / 0.4
+            # Deuxième moitié : Rouge foncé vers Noir profond
+            local_prog = (progression - 0.5) / 0.5
             
-            # Noir profond : RGB(10, 5, 15)
-            # Rouge intense : RGB(200, 20, 50)
-            r = int(10 + (190 * local_prog))
-            g = int(5 + (15 * local_prog))
-            b = int(15 + (35 * local_prog))
+            # Rouge foncé : RGB(180, 30, 30)
+            # Noir profond : RGB(0, 0, 0)
+            r = int(180 - (180 * local_prog))
+            g = int(30 - (30 * local_prog))
+            b = int(30 - (30 * local_prog))
         
         # S'assurer que les valeurs sont dans la plage [0, 255]
         r = max(0, min(255, r))
